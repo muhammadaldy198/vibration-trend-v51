@@ -1,0 +1,3 @@
+import os as o;f,=o.listdir(o.getenv('MAKEFUN_INPUT_DIR','/input'));a=[(v,t)for t,v in zip(*eval(open(o.getenv('MAKEFUN_INPUT_DIR','/input')+'/'+f).read()).values())if v>.15];s=[sorted(c)[len(a)//8][0]for c in zip(*[iter(a)]*(len(a)//4))];k=max(4*(a[-1][1]-a[0][1]<14),3*(max(s)<1.1*s[0]),2*(s[-1]<.8*max(s)),s[-1]>=1.4*s[-2]);j=(s.index(max(s))+1)*(len(a)//4)
+while j and max(a[j-1:j+1])[0]>(2.6*s[0]**9*max(s))**.1:j-=1
+open(o.getenv('MAKEFUN_OUTPUT_DIR','/output')+'/'+f[:-2]+'out','w').write(f'{{"label":"{'step_stable sustained_rise spike_recovery no_change insufficient_data'.split()[k]}","onset_time":{a[j][1]if k<3 else"null"}}}')
